@@ -1,0 +1,18 @@
+# Weekly updates, grouped in one pull request. Nothing is merged automatically.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Brussels
+    groups:
+      minor-and-patch:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      # Major versions are upgraded by hand (they change APIs).
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
