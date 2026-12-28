@@ -611,7 +611,9 @@
             const instanceParam = urlParams.get('instance');
             const customHost = urlParams.get('host');
             
-            if (instanceParam === 'custom' && customHost) {
+            // A link may only point at a known server (or the one serving this page).
+            const knownHosts = [...Object.values(instances), window.location.hostname];
+            if (instanceParam === 'custom' && knownHosts.includes(customHost)) {
                 connectToInstance('custom', customHost);
             } else if (instanceParam && instances[instanceParam]) {
                 connectToInstance(instanceParam, instances[instanceParam]);
@@ -757,11 +759,16 @@
                     // Shorten file path for display
                     const formattedPath = eventData.fichero ? eventData.fichero.replace(/\\\\/g, '\\') : '';
                     
-                    row.innerHTML = `
-                        <td class="event-time">${formattedTime}</td>
-                        <td class="event-file" title="${formattedPath}">${formattedPath}</td>
-                    `;
-                    
+                    // As text, never as HTML: these values come from the server.
+                    const timeCell = document.createElement('td');
+                    timeCell.className = 'event-time';
+                    timeCell.textContent = formattedTime;
+                    const fileCell = document.createElement('td');
+                    fileCell.className = 'event-file';
+                    fileCell.title = formattedPath;
+                    fileCell.textContent = formattedPath;
+                    row.append(timeCell, fileCell);
+
                     eventsTableBody.appendChild(row);
                 });
             }
