@@ -16,3 +16,18 @@ updates:
       # Major versions are upgraded by hand (they change APIs).
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Brussels
+    groups:
+      minor-and-patch:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      # Major versions are upgraded by hand (they change APIs).
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
